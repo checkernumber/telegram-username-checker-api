@@ -1,0 +1,26 @@
+# CheckNumber Telegram Username Checker API
+> Official integration context generated from the checked API expansion manifest.
+
+## Canonical resources
+- [tg_username](https://docs.checknumber.ai/telegram-username-checker)
+- [tg_username_profile](https://docs.checknumber.ai/telegram-username-profile-checker)
+- [tg_username_full](https://docs.checknumber.ai/telegram-username-full-checker)
+
+## Contract facts
+- API base URL: https://api.checknumber.ai
+- Authentication: `X-API-Key` request header
+- API key environment variable: `CHECKNUMBER_API_KEY`
+- Processing mode: async_bulk
+- Current prices are not embedded; use the official pricing page.
+
+## Products
+- `tg_username`: Registration Checker · input `username` · fields: username, activated
+- `tg_username_profile`: Profile Checker · input `username` · fields: username, activated, nickname, avatar, gender, age, skin_color
+- `tg_username_full`: Full Checker · input `username` · fields: username, activated, nickname, avatar, gender, age, skin_color, user_id, active_days, is_vip, is_frozen
+
+## Safety
+- Process only identifiers you are authorized to verify.
+- Do not expose API keys in browser code or commit secrets.
+- An undetermined result is not a confirmed negative.
+
+Last reviewed: 2026-08-18.

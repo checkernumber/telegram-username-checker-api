@@ -1,0 +1,90 @@
+{
+  "name": "Telegram Username Checker API",
+  "brand": "CheckNumber",
+  "slug": "telegram-username-checker-api",
+  "repository": "checkernumber/telegram-username-checker-api",
+  "description": "Asynchronous file-based Telegram (username) checks.",
+  "official_site": "https://checknumber.ai",
+  "landing_page": "https://checknumber.ai/products/telegram-username",
+  "canonical_docs": "https://docs.checknumber.ai/telegram-username-checker",
+  "dashboard": "https://platform.checknumber.ai",
+  "base_url": "https://api.checknumber.ai",
+  "mode": "async",
+  "auth": {
+    "type": "api_key",
+    "header": "X-API-Key"
+  },
+  "endpoints": {
+    "create_task": {
+      "method": "POST",
+      "path": "/v1/tasks"
+    },
+    "get_task": {
+      "method": "POST",
+      "path": "/v1/gettasks"
+    },
+    "balance": {
+      "method": "GET",
+      "path": "/v1/balance"
+    }
+  },
+  "input": {
+    "file_format": "text file, one supported username per line according to task type"
+  },
+  "products": [
+    {
+      "task_type": "tg_username",
+      "name": "Registration Checker",
+      "doc_slug": "telegram-username-checker",
+      "input_kind": "username",
+      "min_numbers": 1000,
+      "max_numbers": 10000000,
+      "result_fields": [
+        "username",
+        "activated"
+      ]
+    },
+    {
+      "task_type": "tg_username_profile",
+      "name": "Profile Checker",
+      "doc_slug": "telegram-username-profile-checker",
+      "input_kind": "username",
+      "min_numbers": 1000,
+      "max_numbers": 10000000,
+      "result_fields": [
+        "username",
+        "activated",
+        "nickname",
+        "avatar",
+        "gender",
+        "age",
+        "skin_color"
+      ]
+    },
+    {
+      "task_type": "tg_username_full",
+      "name": "Full Checker",
+      "doc_slug": "telegram-username-full-checker",
+      "input_kind": "username",
+      "min_numbers": 1000,
+      "max_numbers": 10000000,
+      "result_fields": [
+        "username",
+        "activated",
+        "nickname",
+        "avatar",
+        "gender",
+        "age",
+        "skin_color",
+        "user_id",
+        "active_days",
+        "is_vip",
+        "is_frozen"
+      ]
+    }
+  ],
+  "pricing_url": "https://checknumber.ai/pricing",
+  "maintainer": "CheckNumber",
+  "license": "MIT",
+  "last_reviewed": "2026-08-18"
+}
