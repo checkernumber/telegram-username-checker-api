@@ -21,9 +21,8 @@ curl -X POST "https://api.checknumber.ai/v1/gettasks" -H "X-API-Key: ${CHECKNUMB
 
 | Code | Name | Input | Limits | Result fields | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `tg_username` | Registration Checker | username | 1000–10000000 rows | `username, activated` | [docs](https://docs.checknumber.ai/telegram-username-checker) |
-| `tg_username_profile` | Profile Checker | username | 1000–10000000 rows | `username, activated, nickname, avatar, gender, age, skin_color` | [docs](https://docs.checknumber.ai/telegram-username-profile-checker) |
-| `tg_username_full` | Full Checker | username | 1000–10000000 rows | `username, activated, nickname, avatar, gender, age, skin_color, user_id, active_days, is_vip, is_frozen` | [docs](https://docs.checknumber.ai/telegram-username-full-checker) |
+| `tg_username` | Registration Checker | username | 1–10,000,000 rows | `username, activated, avatar_url` | [docs](https://docs.checknumber.ai/telegram-username-checker) |
+| `tg_username_profile` | Profile Checker | username | 500–10,000,000 rows | `username, activated, avatar_url, uid, lastseen, activedays, member, category, gender, hair_color, skin_color, age` | [docs](https://docs.checknumber.ai/telegram-username-profile-checker) |
 
 ## Response and boundaries
 
@@ -40,8 +39,19 @@ Seven self-contained examples are provided under `examples/`: Python, Node.js, G
 
 - `tg_username`: https://docs.checknumber.ai/telegram-username-checker
 - `tg_username_profile`: https://docs.checknumber.ai/telegram-username-profile-checker
-- `tg_username_full`: https://docs.checknumber.ai/telegram-username-full-checker
 - Pricing: https://checknumber.ai/pricing
 - OpenAPI contract: [openapi.yaml](openapi.yaml)
 
-Last reviewed: 2026-08-18.
+Last reviewed: 2026-10-30.
+
+
+## Upload and billing limits verified 2026-10-30
+
+| Task type | Minimum upload | Maximum upload | Minimum billable quantity |
+| --- | ---: | ---: | ---: |
+| `tg_username` | 1 | 10,000,000 | 500 |
+| `tg_username_profile` | 500 | 10,000,000 | 0 |
+
+Upload minimum and minimum billable quantity are different. A smaller accepted upload can still be billed at the stated minimum. Zero means no billing floor. A wholly failed/unprocessed task is not charged a fabricated minimum. Check current account pricing before submitting.
+
+The former Full product (`tg_username_full`, ID 81) is retired and rejects new submissions. Registration and Profile remain supported and have different result columns. Choose a supported task type explicitly; do not automatically substitute one for Full. Profile extraction requires a public avatar; later fields can be empty.

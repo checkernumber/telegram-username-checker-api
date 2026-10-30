@@ -37,54 +37,45 @@
       "name": "Registration Checker",
       "doc_slug": "telegram-username-checker",
       "input_kind": "username",
-      "min_numbers": 1000,
+      "min_numbers": 1,
       "max_numbers": 10000000,
       "result_fields": [
         "username",
-        "activated"
-      ]
+        "activated",
+        "avatar_url"
+      ],
+      "product_id": 78,
+      "min_billable_numbers": 500,
+      "available": true
     },
     {
       "task_type": "tg_username_profile",
       "name": "Profile Checker",
       "doc_slug": "telegram-username-profile-checker",
       "input_kind": "username",
-      "min_numbers": 1000,
+      "min_numbers": 500,
       "max_numbers": 10000000,
       "result_fields": [
         "username",
         "activated",
-        "nickname",
-        "avatar",
+        "avatar_url",
+        "uid",
+        "lastseen",
+        "activedays",
+        "member",
+        "category",
         "gender",
-        "age",
-        "skin_color"
-      ]
-    },
-    {
-      "task_type": "tg_username_full",
-      "name": "Full Checker",
-      "doc_slug": "telegram-username-full-checker",
-      "input_kind": "username",
-      "min_numbers": 1000,
-      "max_numbers": 10000000,
-      "result_fields": [
-        "username",
-        "activated",
-        "nickname",
-        "avatar",
-        "gender",
-        "age",
+        "hair_color",
         "skin_color",
-        "user_id",
-        "active_days",
-        "is_vip",
-        "is_frozen"
-      ]
+        "age"
+      ],
+      "product_id": 80,
+      "min_billable_numbers": 0,
+      "available": true
     }
   ],
   "pricing_url": "https://checknumber.ai/pricing",
   "maintainer": "CheckNumber",
   "license": "MIT",
-  "last_reviewed": "2026-08-18"
+  "last_reviewed": "2026-10-30"
 }

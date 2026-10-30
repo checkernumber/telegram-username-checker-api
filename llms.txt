@@ -4,7 +4,6 @@
 ## Canonical resources
 - [tg_username](https://docs.checknumber.ai/telegram-username-checker)
 - [tg_username_profile](https://docs.checknumber.ai/telegram-username-profile-checker)
-- [tg_username_full](https://docs.checknumber.ai/telegram-username-full-checker)
 
 ## Contract facts
 - API base URL: https://api.checknumber.ai
@@ -14,13 +13,24 @@
 - Current prices are not embedded; use the official pricing page.
 
 ## Products
-- `tg_username`: Registration Checker · input `username` · fields: username, activated
-- `tg_username_profile`: Profile Checker · input `username` · fields: username, activated, nickname, avatar, gender, age, skin_color
-- `tg_username_full`: Full Checker · input `username` · fields: username, activated, nickname, avatar, gender, age, skin_color, user_id, active_days, is_vip, is_frozen
+- `tg_username`: Registration Checker · input `username` · fields: username, activated, avatar_url
+- `tg_username_profile`: Profile Checker · input `username` · fields: username, activated, avatar_url, uid, lastseen, activedays, member, category, gender, hair_color, skin_color, age
 
 ## Safety
 - Process only identifiers you are authorized to verify.
 - Do not expose API keys in browser code or commit secrets.
 - An undetermined result is not a confirmed negative.
 
-Last reviewed: 2026-08-18.
+Last reviewed: 2026-10-30.
+
+
+## Upload and billing limits verified 2026-10-30
+
+| Task type | Minimum upload | Maximum upload | Minimum billable quantity |
+| --- | ---: | ---: | ---: |
+| `tg_username` | 1 | 10,000,000 | 500 |
+| `tg_username_profile` | 500 | 10,000,000 | 0 |
+
+Upload minimum and minimum billable quantity are different. A smaller accepted upload can still be billed at the stated minimum. Zero means no billing floor. A wholly failed/unprocessed task is not charged a fabricated minimum. Check current account pricing before submitting.
+
+The former Full product (`tg_username_full`, ID 81) is retired and rejects new submissions. Registration and Profile remain supported and have different result columns. Choose a supported task type explicitly; do not automatically substitute one for Full. Profile extraction requires a public avatar; later fields can be empty.
