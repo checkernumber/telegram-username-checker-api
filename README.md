@@ -1,8 +1,8 @@
 # Telegram Username Checker API — official examples | CheckNumber
 
-This repository documents the CheckNumber Telegram Username Checker API integration contract using facts from the expansion manifest.
+CheckNumber Telegram Username Checker API documentation and asynchronous file-based examples for authorized username checks.
 
-- Product page: https://checknumber.ai/products/telegram-username
+- API documentation: https://docs.checknumber.ai/telegram-username-checker
 - API base URL: `https://api.checknumber.ai`
 - Authentication: `X-API-Key`
 - API key environment variable: `CHECKNUMBER_API_KEY`
@@ -22,7 +22,6 @@ curl -X POST "https://api.checknumber.ai/v1/gettasks" -H "X-API-Key: ${CHECKNUMB
 | Code | Name | Input | Limits | Result fields | Documentation |
 | --- | --- | --- | --- | --- | --- |
 | `tg_username` | Registration Checker | username | 1–10,000,000 rows | `username, activated, avatar_url` | [docs](https://docs.checknumber.ai/telegram-username-checker) |
-| `tg_username_profile` | Profile Checker | username | 500–10,000,000 rows | `username, activated, avatar_url, uid, lastseen, activedays, member, category, gender, hair_color, skin_color, age` | [docs](https://docs.checknumber.ai/telegram-username-profile-checker) |
 
 ## Response and boundaries
 
@@ -38,11 +37,10 @@ Seven self-contained examples are provided under `examples/`: Python, Node.js, G
 ## Official resources
 
 - `tg_username`: https://docs.checknumber.ai/telegram-username-checker
-- `tg_username_profile`: https://docs.checknumber.ai/telegram-username-profile-checker
 - Pricing: https://checknumber.ai/pricing
 - OpenAPI contract: [openapi.yaml](openapi.yaml)
 
-Last reviewed: 2026-10-30.
+Documentation updated: 2026-12-14.
 
 
 ## Upload and billing limits verified 2026-10-30
@@ -50,8 +48,5 @@ Last reviewed: 2026-10-30.
 | Task type | Minimum upload | Maximum upload | Minimum billable quantity |
 | --- | ---: | ---: | ---: |
 | `tg_username` | 1 | 10,000,000 | 500 |
-| `tg_username_profile` | 500 | 10,000,000 | 0 |
 
 Upload minimum and minimum billable quantity are different. A smaller accepted upload can still be billed at the stated minimum. Zero means no billing floor. A wholly failed/unprocessed task is not charged a fabricated minimum. Check current account pricing before submitting.
-
-The former Full product (`tg_username_full`, ID 81) is retired and rejects new submissions. Registration and Profile remain supported and have different result columns. Choose a supported task type explicitly; do not automatically substitute one for Full. Profile extraction requires a public avatar; later fields can be empty.

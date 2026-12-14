@@ -9,7 +9,7 @@ info:
     '
   contact:
     name: CheckNumber
-    url: https://checknumber.ai/products/telegram-username
+    url: https://docs.checknumber.ai/telegram-username-checker
   license:
     name: MIT
     url: https://opensource.org/license/mit
@@ -43,7 +43,6 @@ paths:
                   type: string
                   enum:
                   - tg_username
-                  - tg_username_profile
       responses:
         '200':
           description: Task accepted by deployments using the legacy success status
@@ -158,26 +157,8 @@ x-product-limits:
     min_items: 1
     max_items: 10000000
     min_billable_numbers: 500
-  tg_username_profile:
-    product_id: 80
-    min_items: 500
-    max_items: 10000000
-    min_billable_numbers: 0
 x-result-csv-columns:
   tg_username:
   - username
   - activated
   - avatar_url
-  tg_username_profile:
-  - username
-  - activated
-  - avatar_url
-  - uid
-  - lastseen
-  - activedays
-  - member
-  - category
-  - gender
-  - hair_color
-  - skin_color
-  - age

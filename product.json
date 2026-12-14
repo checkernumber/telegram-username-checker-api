@@ -5,7 +5,7 @@
   "repository": "checkernumber/telegram-username-checker-api",
   "description": "Asynchronous file-based Telegram (username) checks.",
   "official_site": "https://checknumber.ai",
-  "landing_page": "https://checknumber.ai/products/telegram-username",
+  "landing_page": null,
   "canonical_docs": "https://docs.checknumber.ai/telegram-username-checker",
   "dashboard": "https://platform.checknumber.ai",
   "base_url": "https://api.checknumber.ai",
@@ -47,35 +47,10 @@
       "product_id": 78,
       "min_billable_numbers": 500,
       "available": true
-    },
-    {
-      "task_type": "tg_username_profile",
-      "name": "Profile Checker",
-      "doc_slug": "telegram-username-profile-checker",
-      "input_kind": "username",
-      "min_numbers": 500,
-      "max_numbers": 10000000,
-      "result_fields": [
-        "username",
-        "activated",
-        "avatar_url",
-        "uid",
-        "lastseen",
-        "activedays",
-        "member",
-        "category",
-        "gender",
-        "hair_color",
-        "skin_color",
-        "age"
-      ],
-      "product_id": 80,
-      "min_billable_numbers": 0,
-      "available": true
     }
   ],
   "pricing_url": "https://checknumber.ai/pricing",
   "maintainer": "CheckNumber",
   "license": "MIT",
-  "last_reviewed": "2026-10-30"
+  "last_reviewed": "2026-12-14"
 }
